@@ -18,7 +18,7 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - run: echo "🍏 This job's status is ${{ job.status }}."
-      - run: wget https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe
+      - run: wget https://download.sysinternals.com/files/CPUSTRES.zip
       # 1. 安装/初始化 LFS
       - run: git lfs install --local
       # 2. 让 LFS 跟踪 exe 文件
