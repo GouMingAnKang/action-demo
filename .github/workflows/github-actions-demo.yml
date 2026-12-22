@@ -18,13 +18,14 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - run: echo "🍏 This job's status is ${{ job.status }}."
-      - run: wget https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-win-x64.exe
+      - run: wget https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
       # 1. 安装/初始化 LFS
       - run: git lfs install --local
       # 2. 让 LFS 跟踪 exe 文件
       - run: git lfs track "*.exe"
       - run: git lfs track "*.zip"
       - run: git lfs track "*.gz"
+      - run: git lfs track "*.gguf"
 
     # 3. 必须提交 .gitattributes，否则跟踪规则不生效
       - run: git add .gitattributes
